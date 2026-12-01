@@ -23,7 +23,7 @@ pre.raw, ray-code, #url-resolved, .response > ray-alert,
 [hidden] { display: none !important; }
 
 /* The frame (header, sidebar, status bar) in one tone around the white working area:
-   ray-elements' --ray-sidebar. */
+   ray-elements' --ray-sidebar (ray-statusbar takes --ray-subtle, the same value). */
 /* In the dark theme macOS draws a light line inside the window's top edge, over the page: the
    top bar centers its controls in what is left under it. */
 :root { --app-edge: 0px; }
@@ -34,7 +34,6 @@ pre.raw, ray-code, #url-resolved, .response > ray-alert,
 ray-app-shell::part(header) { background: var(--ray-sidebar); border-block-end: 1px solid var(--ray-border); }
 /* Full screen (main.js trackFullScreen): no window buttons to leave room for. */
 :root[data-fullscreen] ray-app-shell { --ray-titlebar-inset: 0px; }
-ray-statusbar { background: var(--ray-sidebar); }
 
 ray-app-shell::part(main) { overflow: hidden; display: flex; flex-direction: column; }
 /* The sidebar and the rest side by side: the divider resizes the sidebar, collapsing it hides it. */
@@ -110,20 +109,6 @@ ray-toaster { bottom: 1.5rem; }
 .tabstrip > ray-doc-tab { font-size: var(--ray-font-size-xs); }
 .tabstrip .name { overflow: hidden; text-overflow: ellipsis; }
 .tabstrip .method-tag { width: auto; }
-/* In the dark theme the open tab's card is one step off the frame (only its border told it
-   apart) while a hovered one jumps to muted: the open tab takes muted and a lighter border, a
-   hovered one half of that. The light theme keeps the defaults. */
-.tabstrip > ray-doc-tab:hover {
-  background: light-dark(var(--ray-muted), color-mix(in srgb, var(--ray-muted) 45%, var(--ray-sidebar)));
-}
-.tabstrip > ray-doc-tab[data-active] {
-  background: light-dark(var(--ray-card), var(--ray-muted));
-  border-color: light-dark(var(--ray-border), var(--ray-dark-5));
-}
-/* A pane tab's hover on the page: as quiet in the dark theme as in the light one. */
-.pane-tabs > ray-tab:hover:not([data-active]) {
-  background: light-dark(var(--ray-muted), color-mix(in srgb, var(--ray-muted) 40%, var(--ray-background)));
-}
 /* A pane's tabs are size xs, tighter still so every one fits at the default window size (1280
    px, sidebar open). The list is inset by what the panel pads its content less what a tab pads
    its label, so the first label starts where the panel's content does. */
