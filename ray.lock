@@ -9,9 +9,9 @@ hash = "sha256:2d8c4e2e730031b0af341cde0cf4c7f8a6454b0a75b52564eedf818bde257c5b"
 
 [elements]
 url = "https://github.com/ray-language/elements"
-ref = "v0.27.0"
-commit = "b524726dd3f26215db20009bca59925155d4b372"
-hash = "sha256:f70d9c1caa9d3fee4bd5d5fd27cb24143483dbdc014a5d966289671497e7f6a1"
+ref = "v0.35.0"
+commit = "fe7cb84c12ef234c51d69fbe0e21843a53391b5c"
+hash = "sha256:ffc6035c65d3fb40e3a6514ab24ae23c951861a38424f1854d84a3b0610f41b5"
 
 [net]
 url = "https://github.com/ray-language/net"
